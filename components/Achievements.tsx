@@ -55,7 +55,8 @@ export default function Achievements() {
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <div className="transform hover:scale-110 transition-transform duration-300">
                 <div className="text-4xl md:text-5xl font-bold mb-2 text-neon-blue text-glow">
-                  <CountUp end={6} duration={2} suffix="+" />
+                  {/* 設立日 2020-10-02 からの満年数（365.25日=31557600000ms） */}
+                  <CountUp end={Math.floor((Date.now() - new Date('2020-10-02').getTime()) / 31557600000)} duration={2} suffix="+" />
                 </div>
                 <div className="text-lg font-semibold text-gray-300">創業年数</div>
               </div>
