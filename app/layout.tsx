@@ -1,9 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://reimei.tech'),
@@ -105,12 +102,19 @@ export default function RootLayout({
     <html lang="ja">
       <head>
         <link rel="icon" href="/favicon.ico" />
+        <link
+          href="https://db.onlinewebfonts.com/c/e66905e07608167a84e6ad52f638c3c6?family=Helvetica+Now+Var"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} bg-dark-bg text-gray-100 antialiased`}>
+      <body
+        className="bg-dark-bg text-gray-100 antialiased"
+        style={{ fontFamily: '"Helvetica Now Var", Helvetica, Arial, sans-serif' }}
+      >
         {children}
         <Analytics />
       </body>
