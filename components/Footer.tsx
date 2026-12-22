@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -75,7 +77,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mt-10 text-center text-white/30 text-[10px] sm:text-xs">
+      {/* 年は見ている人のブラウザで決める（ビルド時の年で固まらないように） */}
+      <p className="mt-10 text-center text-white/30 text-[10px] sm:text-xs" suppressHydrationWarning>
         &copy; 2020-{new Date().getFullYear()} 株式会社黎明 (Reimei Inc.) All rights reserved.
       </p>
     </footer>

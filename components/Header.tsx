@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
@@ -19,6 +19,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [menuVisible, setMenuVisible] = useState(false)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
@@ -35,9 +36,15 @@ export default function Header() {
 
   const closeMenu = () => {
     setMenuVisible(false)
-    setTimeout(() => setMobileMenuOpen(false), 500)
+    closeTimer.current = setTimeout(() => setMobileMenuOpen(false), 500)
   }
-  const toggleMenu = () => (mobileMenuOpen ? closeMenu() : setMobileMenuOpen(true))
+  const openMenu = () => {
+    // 閉じている途中で開き直したときに、閉じる予約が後から効かないようにする
+    clearTimeout(closeTimer.current)
+    if (mobileMenuOpen) setMenuVisible(true)
+    else setMobileMenuOpen(true)
+  }
+  const toggleMenu = () => (menuVisible ? closeMenu() : openMenu())
 
   const stagger = (i: number) => ({
     transitionDelay: menuVisible ? `${350 + i * 50}ms` : '0ms',

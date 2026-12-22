@@ -18,25 +18,14 @@ export default function ContactPage() {
     e.preventDefault()
     setStatus('submitting')
 
-    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdODVIxWGG7EZCNGArt1RyWdyYLkFwjpSJ2uqvax_BRrDE-BA/formResponse'
-
-    const formBody = new URLSearchParams({
-      'entry.671155879': formData.company,
-      'entry.2070172825': formData.name,
-      'entry.363465358': formData.email,
-      'entry.1589760849': formData.phone,
-      'entry.1808589645': formData.message,
-    })
-
     try {
-      await fetch(GOOGLE_FORM_URL, {
+      // サーバー（app/api/contact）経由で送り、Google フォームに届いたときだけ完了にする
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: formBody.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
       })
+      if (!res.ok) throw new Error(`contact api ${res.status}`)
 
       setStatus('success')
       setFormData({
