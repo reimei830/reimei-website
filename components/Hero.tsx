@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Logo from './Logo'
 import EarthVideo from './EarthVideo'
 
 export default function Hero() {
@@ -13,11 +12,6 @@ export default function Hero() {
 
       {/* Centered text content */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-        {/* Logo */}
-        <div className="flex justify-center mb-8">
-          <Logo size="large" />
-        </div>
-
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
           <span className="text-white">テクノロジーで</span>
           <br />
