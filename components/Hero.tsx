@@ -8,7 +8,7 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden bg-dark-bg">
       <EarthVideo />
       {/* 文字を読みやすくするための暗幕 */}
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/70" />
 
       {/* Centered text content */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
