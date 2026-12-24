@@ -92,7 +92,6 @@ export default function RootLayout({
       postalCode: '454-0976',
       addressCountry: 'JP',
     },
-    telephone: '+81-52-893-6763',
     email: 'r.horiuchi@reimei.tech',
     foundingDate: '2020',
     areaServed: 'JP',
