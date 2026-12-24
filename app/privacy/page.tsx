@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import AddressLink from '@/components/AddressLink'
 
 export const metadata: Metadata = {
   title: 'プライバシーポリシー',
@@ -150,7 +151,7 @@ export default function PrivacyPage() {
             <p className="text-gray-400 text-sm">
               株式会社黎明
               <br />
-              愛知県名古屋市中川区服部2丁目308
+              <AddressLink />
             </p>
           </section>
 

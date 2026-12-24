@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import AddressLink from './AddressLink'
 
 const columns = [
   {
@@ -31,7 +32,7 @@ const columns = [
   },
   {
     title: '会社情報',
-    items: ['株式会社黎明', '〒454-0976', '愛知県名古屋市中川区服部2丁目308', '営業時間: 9:00〜18:00'],
+    items: ['株式会社黎明', '〒454-0976', <AddressLink key="address" />, '営業時間: 9:00〜18:00'],
   },
 ]
 
@@ -53,8 +54,8 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              {col.items?.map((item) => (
-                <li key={item} className="text-white/50 text-[10px] sm:text-xs">
+              {col.items?.map((item, i) => (
+                <li key={i} className="text-white/50 text-[10px] sm:text-xs">
                   {item}
                 </li>
               ))}

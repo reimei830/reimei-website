@@ -136,7 +136,7 @@ reimei-tech/
 
 ### 会社情報の変更
 
-`components/Footer.tsx` と `components/Company.tsx` のファイル内の情報を編集してください。
+`components/Footer.tsx` と `components/Company.tsx` のファイル内の情報を編集してください。住所（地図リンク）は `components/AddressLink.tsx` にあります。
 
 ### カラーの変更
 
