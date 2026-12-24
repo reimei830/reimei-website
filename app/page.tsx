@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Hero from '@/components/Hero'
+import BrandMovie from '@/components/BrandMovie'
 import Services from '@/components/Services'
 import Achievements from '@/components/Achievements'
 import Company from '@/components/Company'
@@ -17,6 +18,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <BrandMovie />
         <Services />
         <Achievements />
         <Company />
