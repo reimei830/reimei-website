@@ -8,7 +8,7 @@ export default function Services() {
   const [robotHover, setRobotHover] = useState(false)
 
   return (
-    <section id="services" className="py-20 bg-dark-bg-secondary relative">
+    <section id="services" className="py-20 bg-dark-bg-secondary relative overflow-hidden">
       {/* Subtle top border glow */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-blue/30 to-transparent" />
 
