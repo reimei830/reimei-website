@@ -6,7 +6,6 @@ export default function Company() {
     { label: '設立', value: '2020年10月2日' },
     { label: '代表者', value: '堀内 黎希' },
     { label: '所在地', value: '〒454-0976\n愛知県名古屋市中川区服部2丁目308' },
-    { label: '電話番号', value: '052-893-6763', isPhone: true },
     { label: '営業時間', value: '9:00〜18:00' },
   ]
 
@@ -30,24 +29,16 @@ export default function Company() {
                   <tr key={item.label}>
                     <td className="py-4 px-4 font-bold text-gray-300 bg-white/5 w-1/3">{item.label}</td>
                     <td className="py-4 px-4 text-gray-400">
-                      {item.isPhone ? (
-                        <a href="tel:0528936763" className="text-neon-blue hover:text-blue-400 transition-colors">
-                          {item.value}
-                        </a>
-                      ) : (
+                      {item.value.split('\n').map((line, i) => (
+                        <span key={i}>
+                          {line}
+                          {i < item.value.split('\n').length - 1 && <br />}
+                        </span>
+                      ))}
+                      {item.sub && (
                         <>
-                          {item.value.split('\n').map((line, i) => (
-                            <span key={i}>
-                              {line}
-                              {i < item.value.split('\n').length - 1 && <br />}
-                            </span>
-                          ))}
-                          {item.sub && (
-                            <>
-                              <br />
-                              <span className="text-sm text-gray-500">{item.sub}</span>
-                            </>
-                          )}
+                          <br />
+                          <span className="text-sm text-gray-500">{item.sub}</span>
                         </>
                       )}
                     </td>
